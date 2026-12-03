@@ -1,3 +1,15 @@
 arm-buildroot-linux-gnueabihf_sdk-buildroot
 arm-buildroot-linux-gnueabihf_sdk-buildroot.tar.gz
 */docker.sh
+Module.symvers
+modules.order
+*.cmd
+*.o
+*.ko
+*.dtbo
+*.mod.c
+*.mod
+*.tmp
+*.d
+!*.d/
+
