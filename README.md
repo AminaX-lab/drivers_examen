@@ -32,6 +32,8 @@ Untar the archive in this directory.
 tar -xf ./arm-buildroot-linux-gnueabihf_sdk-buildroot.tar.gz
 ```
 
+### Prepare the exam directory
+
 Move into the exam directory.
 
 ```shell
@@ -51,7 +53,40 @@ Open a second terminal in the same directory, and start the Docker container.
 ./docker.sh ./arm-buildroot-linux-gnueabihf_sdk-buildroot
 ```
 
-You should have 2 terminals: one with direct access to the files, and the other with the tools configured to build your answer.
+### Work inside the docker's container
+
+The "src/Makefile" provides enought rules to build the drivers.
+
+You can write your code directly inside the *src* directory and create a *git tag* for each answer,
+or to copy the directory, and work in this directory.
+
+You need to create for each project a *Kbuild* file containing the variables.
+
+```Makefile
+obj-m+=<my driver name>.o
+dtbo-y+=<my device name>.dtbo
+```
+
+You can add any number of entry to this file.
+
+```Makefile
+obj-m+=<my driver1 name>.o
+obj-m+=<my driver2 name>.o
+obj-m+=<my driver3 name>.o
+```
+
+The command to build a driver is:
+
+```shell
+cd src
+make -C /opt/toolchain SRCDIR=$PWD
+```
+
+The docker contains scp to send files on the board, as the board's scp command is an old version you should use the following command:
+
+```shell
+scp -O *.ko *.dtbo root@192.168.176.254:~
+```
 
 Do not use any other toolchain, otherwise your answers will be wrong. I can check the toolchain from your answers.
 
@@ -86,7 +121,19 @@ The Raspberry Pi image is built for this exam; any other image may not work with
 
 The user on the OS image is "root" and the password is "training".
 
-### SSH connection
+### WIFI Hotspot
+
+The system is configurated to provide a Wifi hotspot. The SSID is *training* and the password is *training*.
+
+### SSH connection on Hotspot
+
+The DHCP server on the hotspot is configurated to give you an address. You must connect directly to the board with:
+
+```shell
+ssh root@192.168.176.254
+```
+
+### SSH connection on wire network
 
 The DHCP server should be configured to assign a specific address to your board, based on its MAC address.
 

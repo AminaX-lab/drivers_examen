@@ -1,5 +1,13 @@
 # Exam 1
 
+The command to build into the container is :
+
+```shell
+make -C /opt/toolchain SRCDIR=$PWD
+```
+
+You must provide all *\*.c Kbuild* files for each project.
+
 ## The image startup
 
 Connect to the Raspberry Pi, and copy the output of the following command from the Raspberry Pi.
@@ -66,3 +74,13 @@ rmmod mydriver1
 Copy the result into the "answer4.log" file, add this file to your repository and commit it.
 
 Add your source files and commit them.
+
+## Temperature sensor
+
+For your company you must use a temperature sensor into a cabinet, and control the ambiant.
+
+The Raspberry Pi is connected to a [LPS25H sensor](https://www.st.com/resource/en/datasheet/lps25h.pdf).
+
+Write the driver to manage the temperature. You must use an external application to split sensor driver and the future fan controler.
+
+Return the Raspberry Pi to the examiner with the driver installed.
